@@ -1,8 +1,8 @@
 class YamlSchema < Formula
   desc "Validate YAML documents against a YAML Schema"
   homepage "https://yaml-schema.net/"
-  url "https://github.com/yaml-schema/yaml-schema/archive/refs/tags/v0.9.1.tar.gz"
-  sha256 "5a500918a36c38fb8f217bcd51dbbf02f7b393c46fc97d6288213a0e2fa0147d"
+  url "https://github.com/yaml-schema/yaml-schema/archive/refs/tags/v0.9.3.tar.gz"
+  sha256 "70b1b61167c306bdfc9fce5475c62ffb39b13e46018f74d807395bbe03039727"
   license "MIT"
 
   depends_on "rust" => :build
@@ -14,8 +14,8 @@ class YamlSchema < Formula
   end
 
   test do
-    assert_match "0.9.1", shell_output("#{bin}/yaml-schema-validator version")
-    assert_match "0.9.1", shell_output("#{bin}/ysv version")
+    assert_match "0.9.3", shell_output("#{bin}/yaml-schema-validator version")
+    assert_match "0.9.3", shell_output("#{bin}/ysv version")
 
     (testpath / "schema.yaml").write <<~YAML
       type: object
